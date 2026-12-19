@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARYAN - مملكة أريان</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,Tahoma,sans-serif}
+body{margin:0;background:#07122e;color:#fff;overflow-x:hidden}
+.sp{position:fixed;font-size:90px;opacity:.12;animation:spin 18s linear infinite;z-index:0}
+.sp:nth-child(1){top:5%;left:5%}.sp:nth-child(2){top:60%;left:85%;animation-duration:25s}.sp:nth-child(3){top:35%;left:45%;animation-duration:30s}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.top{position:fixed;top:0;right:0;left:0;z-index:10;background:#0a1a44;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1e90ff}
+.nonti{font-weight:900;font-size:22px;color:#7ec8ff}
+.welcome{font-size:15px;font-weight:700}
+.wrap{position:relative;z-index:1;max-width:980px;margin:90px auto 40px;padding:0 14px}
+.card{background:#0e2456;border:1px solid #1e90ff;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h1,h2,h3{margin:6px 0;text-align:center}
+.en{display:block;text-align:center;color:#8ecbff;font-size:15px}
+.ar{display:block;text-align:center;font-size:17px;font-weight:700}
+input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #1e90ff;background:#07122e;color:#fff;font-size:16px;margin-top:10px}
+button{background:#00aaff;color:#fff;border:0;padding:12px 20px;border-radius:12px;font-weight:900;cursor:pointer;font-size:16px;margin:6px 4px}
+button.ghost{background:#122a66}
+button:disabled{opacity:.4}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:#122a66;border:1px solid #1e90ff;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:800}
+.chip:hover{background:#00aaff}
+.opt{background:#0a1a44;border:1px solid #2a4a9a;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer}
+.opt.sel{background:#00aaff;border-color:#fff}
+.timer{font-size:26px;font-weight:900;text-align:center;color:#7ec8ff}
+.progress{height:10px;background:#07122e;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:#00aaff;width:0%}
+.small{font-size:13px;color:#bcd7ff;text-align:center}
+.hidden{display:none}
+ul{line-height:1.9}
+.qbox{min-height:220px}
+</style>
+</head>
+<body>
+<div class="sp">🌀</div><div class="sp">🌀</div><div class="sp">🌀</div>
+<div class="top"><div class="nonti">نونتي<br><span style="font-size:12px">NONTI</span></div><div class="welcome">مرحباً بيكم في مملكة أريان 👑<br><span class="en">Welcome to ARYAN Kingdom</span></div><div id="userTop">طالب<br><span class="en">Student</span></div></div>
+
+<div class="wrap">
+<!-- LOGIN -->
+<div id="login" class="card">
+<h1>مرحباً بيكم في مملكة أريان 👑</h1><span class="en">Welcome to ARYAN Kingdom</span>
+<p style="text-align:center">أهلاً بيكم في منصتكم، ذاكروا واتميزوا 💪<br><span class="en">Welcome to your platform, study and excel</span></p>
+<h2>ARYAN Study Hub - تسجيل الدخول</h2><span class="en">ARYAN Study Hub - Login</span>
+<p class="small">لا يمكن دخول الموقع إلا بعد كتابة اسمك الرباعي<br><span class="en">You must enter your full name to enter</span></p>
+<label>الاسم الرباعي<br><span class="en">Full Name</span></label>
+<input id="fullName" placeholder="اكتب اسمك الرباعي / Write your full name">
+<button onclick="enterSite()">دخول إلى المنصة<br>Enter Platform</button>
+<p class="small">كلية الزراعة - جامعة سوهاج<br><span class="en">Faculty of Agriculture - Sohag University</span></p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="hidden">
+<div class="card"><h2>مرحبًا بيكم في منصة ARYAN</h2><span class="en">Welcome to ARYAN Platform</span><p style="text-align:center" id="helloName"></p></div>
+<div class="card"><h3>المواد / Subjects</h3><span class="en">Choose a Subject</span><div class="nav" id="subjectsNav"></div></div>
+<div class="card"><h3>الامتحانات السابقة / Previous Exams</h3><span class="en">Old exams - separate section</span><button onclick="showPrevSubjects()">الامتحانات السابقة<br>Previous Exams</button><div id="prevList" class="nav" style="margin-top:10px"></div></div>
+<div id="subjectBox"></div>
+</div>
+
+<!-- EXAM -->
+<div id="examBox" class="card hidden">
+<div class="timer" id="timer">02:30:00</div><div class="small">مؤقت الامتحان / Exam Timer</div>
+<div class="progress"><i id="prog"></i></div>
+<h2 id="examTitle"></h2><span class="en" id="examTitleEn"></span>
+<div id="qArea" class="qbox"></div>
+<div style="text-align:center">
+<button class="ghost" id="prevBtn" onclick="prevQ()">السابق<br>Previous</button>
+<button id="nextBtn" onclick="nextQ()">التالي<br>Next</button>
+<button onclick="finishExam()" style="background:#004e8a">إنهاء الاختبار / تسليم<br>Finish / Submit</button>
+</div>
+<div id="result" style="text-align:center;font-weight:900;font-size:20px;margin-top:12px"></div>
+<button class="ghost" onclick="backHome()">رجوع للمواد<br>Back to Subjects</button>
+</div>
+</div>
+
+<script>
+let userName="", curExam=null, curIdx=0, answers={}, timerInt=null, timeLeft=9000;
+const summaries={
+chem:{ar:"تلخيص الكيمياء: الكيمياء العضوية وغير العضوية والتحليلية، التفاعلات، الرابطة الكيميائية، توزيع الإلكترونات، pH، المعايرة، نظريات الحموض والقواعد، العناصر الانتقالية.",en:"Chemistry: inorganic, organic and analytical, bonding, electron configuration, pH, titration, acids and bases, transition metals."},
+zoo:{ar:"تلخيص الحيوان: الخلية، الأنسجة، التصنيف، الأوليات، الديدان، المفصليات، الرخويات، الحبليات، الآفات الزراعية.",en:"Zoology: cell, tissues, classification, protozoa, worms, arthropods, molluscs, chordates, agricultural pests."},
+phys:{ar:"تلخيص الفسيولوجي: الخلية النباتية، الأنسجة، الامتصاص، النتح، الإنزيمات، البناء الضوئي، التنفس.",en:"Plant Physiology: plant cell, tissues, absorption, transpiration, enzymes, photosynthesis, respiration."},
+comp:{ar:"تلخيص الحاسب: الهاردوير والسوفت وير، الأنظمة العددية، الخوارزميات، المخططات الانسيابية، Word.",en:"Computer: hardware, software, number systems, algorithms, flowcharts, Word."},
+bot:{ar:"تلخيص النبات: الخلية، الفيروسات، البكتيريا، الفطريات، الطحالب، النباتات، الأنسجة.",en:"Botany: cell, viruses, bacteria, fungi, algae, plants, tissues."},
+eng:{ar:"تلخيص الانجلش: الزراعة المستدامة، الري، التربة، الجرامر، الكتابة الأكاديمية، الترجمة.",en:"English: sustainable agriculture, irrigation, soil, grammar, academic writing, translation."},
+math:{ar:"تلخيص الرياضيات: المعادلات، اللوغاريتمات، المصفوفات، ذات الحدين، الدوال، المشتقات.",en:"Math: equations, logarithms, matrices, binomial, functions, derivatives."}
+};
+function Q(q,opts,ans){return{type:"mcq",q,opts,ans}}
+function E(q){return{type:"essay",q}}
+function TF(q,ans){return{type:"tf",q,opts:["صح / True","خطأ / False"],ans}}
+const EXAMS={
+chem:{name:"كيمياء",en:"Chemistry",questions:[Q("أي مما يلي يمثل قانون بقاء الكتلة؟ / Which represents law of conservation of mass?",["الكتلة لا تفنى ولا تستحدث","الكتلة تزيد دائما","الكتلة تقل دائما","الكتلة = صفر"],0),Q("pH للمحلول المتعادل = ؟ / pH of neutral solution?",["7","0","14","1"],0),Q("ما هو عدد إلكترونات Fe³⁺؟ / Electrons in Fe3+?",["23","26","29","20"],0),E("اشرح الفرق بين الحمض والقاعدة حسب لويس / Explain Lewis acid and base"),E("اشرح قانون بقاء الكتلة بمثال / Explain law of conservation of mass")]},
+zoo:{name:"حيوان عام",en:"Zoology",questions:[Q("من اكتشف الخلية؟ / Who discovered cell?",["Robert Hooke","Darwin","Mendel","Lamarck"],0),Q("الليسوسوم وظيفته؟ / Lysosome function?",["الهضم الخلوي","البناء الضوئي","التنفس","التخزين"],0),Q("Entamoeba تسبب؟ / Entamoeba causes?",["الدوسنتاريا","الملاريا","التيفود","الكوليرا"],0),E("قارن بين الانقسام الميتوزي والميوزي / Compare mitosis and meiosis")]},
+phys:{name:"فسيولوجي وتشريح نبات",en:"Plant Physiology",questions:[Q("من أول من سمى الخلية 1665؟ / Who named cell 1665?",["Robert Hooke","Schleiden","Schwann","Darwin"],0),Q("الغشاء المحيط بالفجوة؟ / Membrane around vacuole?",["Tonoplast","Plasmalemma","Nuclear membrane","Cell wall"],0),Q("مصدر O2 في البناء الضوئي؟ / Source of O2 in photosynthesis?",["Water","CO2","Glucose","Chlorophyll"],0),E("قارن بين Parenchyma و Collenchyma و Sclerenchyma / Compare parenchyma, collenchyma, sclerenchyma"),E("اشرح نظرية Cohesion-tension لصعود العصارة / Explain cohesion-tension theory")]},
+comp:{name:"الحاسب",en:"Computer",questions:[Q("وحدة المعالجة المركزية؟ / CPU?",["وحدة المعالجة المركزية","وحدة التخزين","وحدة الإدخال","وحدة الإخراج"],0),Q("100111 بالنظام الثنائي = ؟ بالعشري / Binary 100111 = decimal?",["39","36","41","33"],0),Q("ما هو أساس النظام السادس عشر؟ / Base of hexadecimal?",["16","2","8","10"],0),TF("الـ Scanner وحدة إدخال / Scanner is input device",0),E("ما الفرق بين System Software و Application Software؟ / Difference between system and application software")]},
+bot:{name:"النبات العام",en:"Botany",questions:[Q("الوحدة الأساسية للتصنيف؟ / Basic unit of classification?",["Species","Genus","Family","Kingdom"],0),Q("جدار الفطريات يتكون من؟ / Fungal wall made of?",["Chitin","Cellulose","Peptidoglycan","Lignin"],0),Q("الطحالب الحمراء تخزن؟ / Red algae store?",["Floridean starch","Laminarin","Starch","Glycogen"],0),E("قارن بين Prokaryotic و Eukaryotic / Compare prokaryotic and eukaryotic")]},
+eng:{name:"الانجلش",en:"English",questions:[Q("معنى Sustainable agriculture؟ / Meaning?",["الزراعة المستدامة","الزراعة العضوية","الري بالتنقيط","تآكل التربة"],0),Q("Drip irrigation تعني؟ / Means?",["الري بالتنقيط","الري بالغمر","التشبع","التصريف"],0),Q("Each of the students ___ present / Correct?",["was","were","are","have"],0),E("عرف Sustainable Agriculture وأهميتها / Define sustainable agriculture and its importance")]},
+math:{name:"الرياضيات",en:"Math",questions:[Q("حل x+6=10 ؟ / Solve?",["4","16","-4","10"],0),Q("log_a 1 = ؟", ["0","1","a","-1"],0),Q("0! = ؟",["1","0","-1","لا يوجد"],0),Q("مشتقة ln x ؟ / Derivative of ln x?",["1/x","x","e^x","0"],0),E("حل المعادلة x²+x-6=0 بالتحليل / Solve by factoring")]},
+};
+const PREV={
+chem:{name:"كيمياء سابق",en:"Chemistry Previous",questions:[Q("Standard Hydrogen Electrode جهده؟ / Potential?",["0.00 V","1.00 V","-1 V","0.5 V"],0),TF("العناصر الانتقالية لها خواص مغناطيسية / Transition elements are magnetic",0),E("اشرح الفرق بين الحمض القوي والضعيف / Strong vs weak acid")]},
+zoo:{name:"حيوان سابق",en:"Zoology Previous",questions:[TF("عضلة القلب إرادية / Cardiac muscle is voluntary",1),Q("Golgi Apparatus وظيفته؟ / Function?",["تغليف البروتينات","البناء الضوئي","التنفس","الهضم"],0),E("اشرح أنواع الأنسجة الحيوانية / Types of animal tissues")]},
+phys:{name:"فسيولوجي سابق",en:"Physiology Previous",questions:[Q("Mitochondrion يسمى؟ / Called?",["Powerhouse","Control center","Storage","Wall"],0),TF("الإنزيمات بروتينات / Enzymes are proteins",0),E("اشرح النتح وأنواعه / Transpiration and types")]},
+comp:{name:"حاسب سابق",en:"Computer Previous",questions:[Q("أصغر وحدة معلومات؟ / Smallest unit?",["Bit","Byte","KB","MB"],0),TF("Windows نظام تشغيل / Windows is OS",0),E("اذكر 3 مميزات للحاسب / 3 advantages of computer")]},
+bot:{name:"نبات سابق",en:"Botany Previous",questions:[TF("Phloem ينقل الغذاء / Phloem transports food",0),Q("Agar يستخرج من؟ / Agar from?",["طحالب حمراء","طحالب خضراء","فطريات","بكتيريا"],0),E("اذكر أهمية الفطريات / Importance of fungi")]},
+eng:{name:"انجلش سابق",en:"English Previous",questions:[Q("معنى Adaptation؟ / Meaning?",["التكيف","التلوث","الري","التسميد"],0),TF("Nocturnal animals تنشط ليلا / Nocturnal animals active at night",0),E("اكتب فقرة عن Adaptation / Write paragraph about adaptation")]},
+math:{name:"رياضيات سابق",en:"Math Previous",questions:[Q("حل x²-4=0 ؟",["2 و -2","4 و -4","2 فقط","0"],0),TF("0! = 1",0),E("أوجد مدى الدالة f(x)=x² / Find range")]},
+};
+function enterSite(){let v=document.getElementById('fullName').value.trim();if(v.length<5){alert("اكتب اسمك الرباعي كامل / Write your full name");return;}userName=v;document.getElementById('login').classList.add('hidden');document.getElementById('home').classList.remove('hidden');document.getElementById('userTop').innerHTML="الطالب: "+v+"<br><span class='en'>Student: "+v+"</span>";document.getElementById('helloName').innerHTML="أهلا بيك يا "+v+" 💪<br><span class='en'>Welcome "+v+"</span>";buildSubjects();}
+function buildSubjects(){let h="";for(let k in EXAMS){h+='<div class="chip" onclick="openSubject(\''+k+'\')">'+EXAMS[k].name+'<br><span style="font-size:12px">'+EXAMS[k].en+'</span></div>';}document.getElementById('subjectsNav').innerHTML=h;}
+function openSubject(k){let s=EXAMS[k];document.getElementById('subjectBox').innerHTML='<div class="card"><h2>'+s.name+'</h2><span class="en">'+s.en+'</span><p>'+summaries[k].ar+'</p><p class="en">'+summaries[k].en+'</p><button onclick="startExam(\''+k+'\',false)">الامتحان<br>Exam</button><button class="ghost" onclick="showSummary(\''+k+'\')">التلخيص<br>Summary</button></div>';window.scrollTo(0,document.getElementById('subjectBox').offsetTop-80);}
+function showSummary(k){alert(summaries[k].ar+"\n\n"+summaries[k].en);}
+function showPrevSubjects(){let h="";for(let k in PREV){h+='<div class="chip" onclick="openPrev(\''+k+'\')">'+PREV[k].name+'<br><span style="font-size:12px">'+PREV[k].en+'</span></div>';}document.getElementById('prevList').innerHTML=h;}
+function openPrev(k){let p=PREV[k];document.getElementById('subjectBox').innerHTML='<div class="card"><h2>'+p.name+'</h2><span class="en">'+p.en+'</span><p>امتحان سابق من غير إجابات - انت اللي تحل / Previous exam without answers</p><button onclick="startExam(\''+k+'\',true)">ابدأ الامتحان<br>Start Exam</button></div>';}
+function startExam(k,isPrev){curExam=isPrev?PREV[k]:EXAMS[k];curIdx=0;answers={};timeLeft=9000;document.getElementById('home').classList.add('hidden');document.getElementById('examBox').classList.remove('hidden');document.getElementById('examTitle').innerText=curExam.name;document.getElementById('examTitleEn').innerText=curExam.en;clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;let h=Math.floor(timeLeft/3600),m=Math.floor((timeLeft%3600)/60),s=timeLeft%60;document.getElementById('timer').innerText=String(h).padStart(2,'0')+":"+String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');if(timeLeft<=0){clearInterval(timerInt);finishExam();}},1000);renderQ();}
+function renderQ(){let q=curExam.questions[curIdx];document.getElementById('prog').style.width=((curIdx+1)/curExam.questions.length*100)+"%";let h='<div style="text-align:center;font-weight:900">السؤال '+(curIdx+1)+' من '+curExam.questions.length+'<br><span class="en">Question '+(curIdx+1)+' of '+curExam.questions.length+'</span></div><p style="font-size:19px;font-weight:800;text-align:center">'+q.q+'</p>';if(q.type==="essay"){h+='<label>اكتب إجابتك هنا<br><span class="en">Write your answer here</span></label><textarea rows="5" id="essayIn" oninput="answers['+curIdx+']=this.value">'+(answers[curIdx]||"")+'</textarea>';}else{h+='<div id="opts"></div>';}document.getElementById('qArea').innerHTML=h;if(q.type!=="essay"){let o="";q.opts.forEach((op,i)=>{o+='<div class="opt '+(answers[curIdx]===i?'sel':'')+'" onclick="pickOpt('+i+')">'+op+'</div>';});document.getElementById('opts').innerHTML=o;}document.getElementById('prevBtn').disabled=curIdx===0;document.getElementById('nextBtn').innerHTML=curIdx===curExam.questions.length-1?"آخر سؤال<br>Last":"التالي<br>Next";}
+function pickOpt(i){answers[curIdx]=i;renderQ();}
+function nextQ(){if(curIdx<curExam.questions.length-1){curIdx++;renderQ();}else{finishExam();}}
+function prevQ(){if(curIdx>0){curIdx--;renderQ();}}
+function finishExam(){clearInterval(timerInt);let total=0,correct=0;curExam.questions.forEach((q,i)=>{if(q.type!=="essay"){total++;if(answers[i]===q.ans)correct++;}});document.getElementById('result').innerHTML="النتيجة: "+correct+" من "+total+" في الاختياري<br><span class='en'>Score: "+correct+" / "+total+" in MCQ</span><br>المقالي تم حفظ إجابتك / Essay answer saved"; }
+function backHome(){clearInterval(timerInt);document.getElementById('examBox').classList.add('hidden');document.getElementById('home').classList.remove('hidden');document.getElementById('result').innerHTML="";}
+</script>
+</body>
+</html>
